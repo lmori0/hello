@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Message</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Comic Sans MS", cursive, sans-serif;
+      text-align: center;
+      background: url('images/strawberry.jpg');
+      background-size: cover;
+      background-position: center;
+      color: #ff66a3;
+      overflow: hidden;
+    }
+
+    .container {
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 20px;
+      padding: 30px;
+      width: 90%;
+      max-width: 600px;
+      height: 70vh; /* fixed height */
+      margin: 60px auto;
+      box-shadow: 0px 4px 12px rgba(0,0,0,0.15);
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+    }
+
+    h1 {
+      font-size: 2rem;
+      color: #ff4da6;
+      text-shadow: 2px 2px #ffd6eb;
+      margin-bottom: 20px;
+      flex-shrink: 0;
+    }
+
+    .message {
+      flex: 1;
+      overflow-y: auto; 
+      padding-right: 10px;
+      margin-bottom: 20px;
+      text-align: left; 
+    }
+
+    .message p {
+      font-size: 1.2rem;
+      color: #444;
+      line-height: 1.8;
+      margin: 0 0 15px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 25px;
+      font-size: 1rem;
+      background: #ff80bf;
+      color: white;
+      border-radius: 25px;
+      text-decoration: none;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+      transition: transform 0.2s, background 0.2s;
+      flex-shrink: 0;
+    }
+
+    .btn:hover {
+      background: #ff4da6;
+      transform: scale(1.05);
+    }
+
+    /* Sparkles */
+    .sparkle {
+      position: absolute;
+      background: white;
+      border-radius: 50%;
+      box-shadow: 0 0 8px #fff, 0 0 16px pink;
+      opacity: 0;
+      pointer-events: none;
+      animation: burst 1.5s ease-out forwards;
+    }
+
+    @keyframes burst {
+      0% {
+        opacity: 1;
+        transform: translate(0,0) scale(1);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(var(--x), var(--y)) scale(0.7);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Ooo.. a message!💌</h1>
+    <h2>Hii Ethan:0</h2>
+
+    <div class="message">
+      <p>
+        I can't believe it's been one year already. Time really flies. I'm probably in Japan right neow but hey, 
+      look how far we've come. It's been such a beautiful journey and you are the one of the best things that's ever
+      happened to me. I love you soo so much, i love your smile and when we call it's like hours turn into minutes and 
+      minutes turn into seconds. I love your soothing voice it makes me feel so happy and safe. To know you were the only one there when i had no one, 
+      i think you're amazing. when i feel down, you're always there for me. I hope you are happy right now, sometimes i dont think i deserve you for all the things you do. No words can describe how important you are to me and the great impact you
+       have made in my life. My world has become so much brighter and im so lucky that you're here:< I just want to give you a big hug. I love 
+       you so so much please don't ever leave, im not leaving. 
+       <p>We first met on the 13th of September and i instantly felt like we were going to 
+        connect really well and we did, you saved me. When you came into my life, it felt like all my problems disappeared. When i think of you i get so happyy and excited
+        i get a burst of energy hehe. You are soo amazing and so beautiful. I will always be here for you my sweet boy.</p>
+       <p2> From Limi < 3</p2>
+      </p>
+    </div>
+
+    <a href="index.html" class="btn">Start Over ❤️</a>
+  </div>
+
+
+  <script>
+    function sparkleBurst() {
+      const numSparkles = 100;
+      for (let i = 0; i < numSparkles; i++) {
+        const sparkle = document.createElement("div");
+        sparkle.classList.add("sparkle");
+
+        const size = Math.random() * 10 + 6;
+        sparkle.style.width = size + "px";
+        sparkle.style.height = size + "px";
+
+        const angle = Math.random() * Math.PI * 2;
+        const distance = 200 + Math.random() * 400;
+        sparkle.style.setProperty("--x", Math.cos(angle) * distance + "px");
+        sparkle.style.setProperty("--y", Math.sin(angle) * distance + "px");
+
+        sparkle.style.left = window.innerWidth / 2 + "px";
+        sparkle.style.top = window.innerHeight / 2 + "px";
+
+        document.body.appendChild(sparkle);
+
+        setTimeout(() => sparkle.remove(), 1500);
+      }
+    }
+
+    window.onload = sparkleBurst;
+  </script>
+</body>
+</html>
